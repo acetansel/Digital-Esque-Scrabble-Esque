@@ -37,7 +37,7 @@ def filetoTwoVarList(fileInQuestion, splittingItem):
 		list.append(line.split(splittingItem).strip("\n"))
 	return list
 def yes_no(question):
-	answer = input(question)
+	answer = input(question).strip().upper()
 	yes = True
 	no = False
 	if len(answer) == 0:
