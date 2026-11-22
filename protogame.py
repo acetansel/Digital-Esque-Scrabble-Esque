@@ -36,10 +36,18 @@ def filetoTwoVarList(fileInQuestion, splittingItem):
 	for line in fileInQuestion:
 		list.append(line.split(splittingItem).strip("\n"))
 	return list
-def leninput(string):
-	if len(input(string)) > 0:
-		return False
-	return True
+def yes_no(question):
+	answer = input(question)
+	yes = True
+	no = False
+	if len(answer) == 0:
+		return yes
+	elif answer[0] == "Y":
+		return yes
+	elif answer[0] == "N":
+		return no
+	else:
+		return no
 def randomize(deck):
 	import random
 	newdeck = []
@@ -152,13 +160,13 @@ def main(dictionary):
 	base = 0
 	rounds = 0
 	lineout()
-	print("Welcome to the game!")
+	print("Welcome to the game!\n\nAny word that begins with Y counts as Yes; any word that begins with N counts as no; no word countes as Yes; any other word counts as No.")
 	lineout()
-	if not leninput("\tType and return nothing to affirm; type and return anything to deny\nFirst question: have you read the readme? "):
-		print("GO AND READ IT!\nSeriously...this code is very vague in instruction becaues the meat of that is in the readme so you will do yourself a service in becoming familiar with it.")
+	if not yes_no("First question: have you read the readme? "):
+		print("Seriously...all of the instructions of the game are there and only very littely eluded; you will do yourself a service in becoming familiar with the readme of Digital-Esque-Scrabble-Esque.")
 		return None
 	lineout()
-	if leninput("\tType and return nothing to affirm; type and return anything to deny\nReal first question: is this going to be a multiplayer game? "):
+	if yes_no("Real first question: is this going to be a multiplayer game? "):
 		lineout()
 		print("**Multiplayer Mode Set**")
 		print("How many players do we have: ", end="")
@@ -187,23 +195,23 @@ def main(dictionary):
 		lineout()
 		print("**Name Stored**")
 		lineout()
-	if leninput("\tType and return nothing to affirm; type and return anything to deny\nSecond question: are we choosing the first difficulty? "):
+	if yes_no("Second question: are we choosing the first difficulty? "):
 		base = 3
 		lenofBoard = 14
 		print(lineout(), "\n**Set to 1st Difficulty**")
-	elif leninput("What about the second difficulty? "):
+	elif yes_no("What about the second difficulty? "):
 		base = 3
 		lenofBoard = 16
 		print(lineout(), "\n**Set to 2nd Difficulty**")
-	elif leninput("...third difficulty?"):
+	elif yes_no("...third difficulty?"):
 		base = 4
 		lenofBoard = 18
 		print(lineout(), "\n**Set to 3rd Difficulty**")
-	elif leninput("...fourth difficulty?"):
+	elif yes_no("...fourth difficulty?"):
 		base = 5
 		lenofBoard = 14
 		print(lineout(), "\n**Set to 4th Difficulty**")
-	elif leninput("...fifth difficulty?"):
+	elif yes_no("...fifth difficulty?"):
 		base = 6
 		lenofBoard = 16
 		print(lineout(), "\n**Set to 5th Difficulty**")
@@ -211,17 +219,17 @@ def main(dictionary):
 		base = 7
 		lenofBoard = 18
 		print(lineout(), "\n**Set to 6th Difficulty**")
-		if not leninput("by process of elimination; do you accept?\nReturn nothing to accept... "):
+		if not yes_no("by process of elimination; do you accept?"):
 			print("Love to break it to you that the process of elimination cannot be defied.\nNo matter; upon this next return, the program will restart so you can choose your desired package on the next loop. And if you want to know how they work...go to the readme.")
 			return None
 	lineout()
-	if leninput("\tType and return nothing to affirm; type and return anything to deny and not that automated round numbers are at least 3 and at most 30 rounds.\nThird question: are we leaving the generation of the boards and the determination of the number of rounds to automation? "):
+	if yes_no("Third question: are we leaving the generation of the boards and the determination of the number of rounds to automation? "):
 		print("**Automatic Generation Selected**")
 		lineout()
 		print("**Deriving Round Number**")
-		rounds = random.randint(3,31)
-		print("Number of rounds to be played:",rounds,end=". Do you accept? Return nothing to accept. ")
-		if not leninput():
+		rounds = random.randint(3,30)
+		print("Number of rounds to be played:",rounds,end=".\n")
+		if not yes_no("Do you accept?"):
 			print("If you knew you had a specific number in mind; why didn't you pick manual? No problem, be sure to be manual with this new program run.")
 			return None
 		lineout()
@@ -249,7 +257,7 @@ def main(dictionary):
 		lineout()
 		print("Number of rounds: ", end="")
 		rounds = inputInteger("I believe we should be getting a positive number; please endeavour to input a number of rounds that is actually a number of rounds: ")
-		if not leninput("Do you confirm? Return nothing to confirm. "):
+		if not yes_no("Do you confirm?"):
 			print("You may now restart the program and load the round number you want or switch to auto [3-30] if you are too indecisive.")
 			return None
 		lineout()
