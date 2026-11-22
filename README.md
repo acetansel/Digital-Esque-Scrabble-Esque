@@ -8,7 +8,7 @@ It is time to test your ability and affinity with the language that finds its gr
 
 On every turn, the player simply generates a word according to the best of their knowledge (or perhaps guesses). Each word will have its score value according to the difficulty chosen and its length so longer words are the key to prosperity here.
 
-The similarity to Scrabble lies in the board of letters which may be provided through automatic or manual generation. This board is going to consist of seven, eight or nine letters depending on the difficulty. In it, its first letter there will be the required letter (the letter which must be in every word generated) and others will be the optional letters (the letters which don't have to be in every word generated).
+The similarity to Scrabble lies in the board of letters which may be provided through automatic or manual generation. This board is going to consist of fourteen, sixteen or eigtheen letters depending on the difficulty. In it, its first letter there will be the required letter (the letter which must be in every word generated) and others will be the optional letters (the letters which don't have to be in every word generated).
 
 ## Penalties
 
@@ -20,7 +20,7 @@ They are two kinds to watch out for:
 
 ### De-Facto Penalties
 
-**Budgeting:** Should the player attempt to overshoot the set-by-difficulty board length (nine over seven or fifteen over twelve e.g.) all the overshot letters will be removed and not integrated into the board leaving whatever mess is at the beginning to be the board for the player.
+**Budgeting:** Should the player attempt to overshoot the set-by-difficulty board length (eighteen over fourteen or twenty-six over eighteen e.g.) all the overshot letters will be removed and not integrated into the board leaving whatever mess is at the beginning to be the board for the player.
 
 **Betabet:** Characters not in the alphabet of Latin-based letters (called "betabets" by the whims of the creator and no official resource) *can* be included in the board. However, the game will penalize any word generates which contain such characters, practically reducing the board's scope.
 
@@ -112,9 +112,9 @@ As of now, there is no instance of time control within the program itself to pac
 
 ## Execution and Data
 
-[Get the protogame.py application here](https://studentsloyola-my.sharepoint.com/:u:/r/personal/oeberendu_loyola_edu/Documents/Documents/GitHub/Digital-Esque-Scrabble-Esque/protogame.py?d=w08a114d8fe6941fb88dffd2660244040&csf=1&web=1&e=O5vSXJ)
+[Get the protogame.py application here](https://drive.google.com/file/d/1Ir3mZYMIAwU9YLECbRqeTu4Kt-GexwAj/view?usp=sharing)
 
-[Get deuteurogame.py by installing the whole folder here](https://studentsloyola-my.sharepoint.com/:f:/r/personal/oeberendu_loyola_edu/Documents/Documents/GitHub/Digital-Esque-Scrabble-Esque?d=w18fffe1e75b648aeb2370d6128c48c4e&csf=1&web=1&e=wuYeI2)
+[Get deuteurogame.py by installing the whole folder here](https://drive.google.com/file/d/1QzEbh7uX51-aOL4hoPJm4n8P_4nKmn8g/view?usp=sharing)
 
 Should the system not have a Python interpreter:
 
