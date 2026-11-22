@@ -20,7 +20,7 @@ They are two kinds to watch out for:
 
 ### De-Facto Penalties
 
-**Budgeting:** Should the player attempt to overshoot the set-by-difficulty board length (nine over seven or fifteen over twelve e.g.) all the overshot letters will be removed and not integrated into the board leaving whatever mess is at the beginning to be the board for the player.
+**Budgeting:** Should the player attempt to overshoot the set-by-difficulty board length (eighteen over fourteen or twenty-six over eighteen e.g.) all the overshot letters will be removed and not integrated into the board leaving whatever mess is at the beginning to be the board for the player.
 
 **Betabet:** Characters not in the alphabet of Latin-based letters (called "betabets" by the whims of the creator and no official resource) *can* be included in the board. However, the game will penalize any word generates which contain such characters, practically reducing the board's scope.
 
