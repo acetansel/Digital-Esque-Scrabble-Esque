@@ -8,7 +8,7 @@ It is time to test your ability and affinity with the language that finds its gr
 
 On every turn, the player simply generates a word according to the best of their knowledge (or perhaps guesses). Each word will have its score value according to the difficulty chosen and its length so longer words are the key to prosperity here.
 
-The similarity to Scrabble lies in the board of letters which may be provided through automatic or manual generation. This board is going to consist of seven, eight or nine letters depending on the difficulty. In it, its first letter there will be the required letter (the letter which must be in every word generated) and others will be the optional letters (the letters which don't have to be in every word generated).
+The similarity to Scrabble lies in the board of letters which may be provided through automatic or manual generation. This board is going to consist of fourteen, sixteen or eigtheen letters depending on the difficulty. In it, its first letter there will be the required letter (the letter which must be in every word generated) and others will be the optional letters (the letters which don't have to be in every word generated).
 
 ## Penalties
 
