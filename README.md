@@ -114,7 +114,7 @@ As of now, there is no instance of time control within the program itself to pac
 
 [Get the protogame.py application here](https://drive.google.com/file/d/1Ir3mZYMIAwU9YLECbRqeTu4Kt-GexwAj/view?usp=sharing)
 
-[Get deuteurogame.py by installing the whole folder here](https://studentsloyola-my.sharepoint.com/:f:/r/personal/oeberendu_loyola_edu/Documents/Documents/GitHub/Digital-Esque-Scrabble-Esque?d=w18fffe1e75b648aeb2370d6128c48c4e&csf=1&web=1&e=wuYeI2)
+[Get deuteurogame.py by installing the whole folder here](https://drive.google.com/file/d/1QzEbh7uX51-aOL4hoPJm4n8P_4nKmn8g/view?usp=sharing)
 
 Should the system not have a Python interpreter:
 
