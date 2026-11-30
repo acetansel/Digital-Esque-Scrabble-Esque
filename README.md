@@ -130,6 +130,3 @@ The words which define this game is the dictionary defined in "words.txt". If yo
 *Be sure to obtain a Python interpreter which can derive data from outside the executed program; the one obtained in the steps above cannot.*
 
 # *Happy Spelling!*
-
-
-
