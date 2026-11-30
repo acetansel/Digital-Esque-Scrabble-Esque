@@ -114,7 +114,7 @@ As of now, there is no instance of time control within the program itself to pac
 
 [Get the maingame.py application here](https://1drv.ms/u/c/12864176a122b19c/IQAH7EW9_0yaSJo10e64a-AwAXE3X8akZ26Oaf2M5oJknjI?e=2rHg2n)
 
-[Get deuteurogame.py by installing the whole folder here](https://1drv.ms/f/c/12864176a122b19c/IgDnluqdjf7aR64I5w95-1PZAaQLlGUtdvNmg7SF1R7KwGY?e=WsEQJN)
+[Get secondarygame.py by installing the whole folder here](https://1drv.ms/f/c/12864176a122b19c/IgDnluqdjf7aR64I5w95-1PZAaQLlGUtdvNmg7SF1R7KwGY?e=WsEQJN)
 
 Should the system not have a Python interpreter:
 
