@@ -7,6 +7,5 @@ dictionary = maingame.filetoOneVarList(maingame.inputFile(nofile))
 print("The game shall run with this new dictionary now...")
 maingame.toContinue()
 while True:
-    history = []
     maingame.main(dictionary)
     maingame.toLoop()
