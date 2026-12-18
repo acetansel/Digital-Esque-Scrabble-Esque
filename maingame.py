@@ -263,6 +263,7 @@ def main(dictionary):
 		base = 7
 		lenofBoard = 18
 	lineout()
+	input("The difficulty level controls the capacity of the letter board: the unique set of characters which will be used in every word make.")
 	if yes_no("Third question: are we leaving the generation of the boards and the determination of the number of rounds to automation? "):
 		print("**Automatic Generation Selected**")
 		lineout()
