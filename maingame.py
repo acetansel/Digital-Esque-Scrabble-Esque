@@ -221,7 +221,6 @@ def main(dictionary):
 			input("There will be a fixed number of rounds in the game so whoever comes out on top at the end of the game cycle is crowned while the rest receive lesser crowns and the bottom gets shamed.")
 		if singlePlayer:
 			input("Success and failure is determined by the reaching or not of an independent bar controlled by the n-value")
-	print("From one to six, which difficulty are we playing?", end=" ")
 	if yes_no("First difficulty? "):
 		base = 3
 		lenofBoard = 14
