@@ -87,16 +87,16 @@ def inputBoard(length, name):
 		betabet = True
 	if len(board) > length:
 		budgeting = True
-	for index in range(len(board)-1):
-		for pivot in board[index+1:]:
-			if board[index] == pivot:
+	for pivot in range(len(board)-1):
+		for letter in board[pivot+1:]:
+			if board[pivot] == letter:
 				duplicate = True
 	if budgeting and duplicate and betabet:
-		print("What a wondeful showing of complete disregard for laws and regulations, ",name, end=", ")
+		print("What a wonderful showing of complete disregard for laws and regulations, ",name, end="; ")
 		print("You somehow brought all three de facto penalties upon yourself.\nWell, here's your second try to generate a board with a proper length, characters and variability: ", end="")
 		board = input.strip().lower()
 	elif (budgeting and duplicate) or (budgeting and betabet) or (duplicate and betabet):
-		print("Double strike, ",name, end=", ")
+		print("Double strike, ",name, end="; ")
 		print("You hit yourself with two out of three de facto penalties. Better be sure to avoid such magic for the rest of the game.\nHere's your second try to generate a board that won't screw you over: ", end="")
 		board = input().strip().lower()
 	elif budgeting:
@@ -109,13 +109,11 @@ def inputBoard(length, name):
 		board = input().strip().lower()
 	elif duplicate:
 		print("Dear", name, end=", ")
-		print("You have been charged with the Duplicate penalty...putting in a letter more than once because you probably didn't read the Readme.\nHere's your second try to generate a board minimizing redundancy: ", end="")
+		print("You have been charged with the Duplicate penalty...putting in a letter more than once because you probably didn't pay attention to the instructions.\nHere's your second try to generate a board without redundancy: ", end="")
 		board = input().strip().lower()
 	else:
 		pass
-	if len(board) > length:
-		return board[:length-1]
-	return board
+	return board[:length-1]
 def wordValue(n,e,administration):
 	import math
 	if administration:
@@ -158,7 +156,10 @@ def inputWord(dict, hist, base, data, multiplayer):
 	if offences:
 		data[2] -= penalty
 		if len(offences) == 1:
-			print("You have commited one offence being", offence[0], "and because of it, you have received its penalty of",penalty,"which shall be removed from your score reducing it to", data[2], end="!\n")
+			print("You have committed one offence being", offences[0], "and because of it, you have received its penalty of",penalty,"which shall be removed from your score reducing it to", data[2], end="!\n")
+		elif len(offences) == 2:
+			print("You have committed two offences being", offences[0], "and", offences[1], end="; ")
+			print("because of them, you have received their total penality of", penalty, "which shall be removed from your score and reduce it to", data[2], end="!\n")
 		else:
 			print("You have committed", lexicon[len(offences)], "offences being", end=" ")
 			for offence in offences[:-2]:
@@ -181,7 +182,6 @@ def main(dictionary):
 	singlePlayer = []
 	multiPlayer = []
 	lexiconRank = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
-	wordNumber = ["one","two","three","four","five","six","seven","eight","nine","ten", "eleven", "twelve"]
 	base = 0
 	rounds = 0
 	lineout()
@@ -235,85 +235,93 @@ def main(dictionary):
 			input("There will be a fixed number of rounds in the game so whoever comes out on top at the end of the game cycle is crowned while the rest receive lesser crowns and the bottom gets shamed.")
 		if singlePlayer:
 			input("Success and failure is determined by the reaching or not of an independent bar controlled by the n-value")
-	print("From one to six, easy to hard, which difficulty level are we choosing?", end=" ")
-	diff = inputWordInteger(1,6)
-	lineout()
-	if diff == 1:
-		print("**Set to Easiest Difficulty**")
-		base = 3
-		lenofBoard = 14
-	elif diff == 2:
-		print("**Set to 2nd Easiest Difficulty**")
-		base = 3
-		lenofBoard = 16
-	elif diff == 3:
-		print("**Set to 3rd Easiest Difficulty**")
-		base = 4
-		lenofBoard = 18
-	elif diff == 4:
-		print("**Set to 3rd Hardest Difficulty**")
-		base = 5
-		lenofBoard = 14
-	elif diff == 5:
-		print("**Set to 2nd Hardest Difficulty**")
-		base = 6
-		lenofBoard = 16
-	elif diff == 6:
-		print("**Set to Hardest Difficulty**")
-		base = 7
-		lenofBoard = 18
-	lineout()
-	input("The difficulty level controls the capacity of the letter board: the unique set of characters which will be used in every word make.")
-	if yes_no("Third question: are we leaving the generation of the boards and the determination of the number of rounds to automation? "):
-		print("**Automatic Generation Selected**")
+	SENTINEL = False
+	while not SENTINEL:
+		print("From one to six, easy to hard, which difficulty level are we choosing?", end=" ")
+		diff = inputWordInteger(1,6)
 		lineout()
-		print("**Deriving Round Number**")
-		rounds = random.randint(3,30)
-		print("Number of rounds to be played:",rounds,end=".\n")
-		if not yes_no("Do you accept?"):
-			print("If you knew you had a specific number in mind; why didn't you pick manual? No problem, be sure to be manual with this new program run.")
-			return None
+		if diff == 1:
+			print("**Set to Easiest Difficulty**")
+			base = 3
+			lenofBoard = 14
+		elif diff == 2:
+			print("**Set to 2nd Easiest Difficulty**")
+			base = 3
+			lenofBoard = 16
+		elif diff == 3:
+			print("**Set to 3rd Easiest Difficulty**")
+			base = 4
+			lenofBoard = 18
+		elif diff == 4:
+			print("**Set to 3rd Hardest Difficulty**")
+			base = 5
+			lenofBoard = 14
+		elif diff == 5:
+			print("**Set to 2nd Hardest Difficulty**")
+			base = 6
+			lenofBoard = 16
+		elif diff == 6:
+			print("**Set to Hardest Difficulty**")
+			base = 7
+			lenofBoard = 18
+		if yes_no("Shall we proceed? (Answer no to change difficulty)"):
+			SENTINEL = True
+	lineout()
+	if yes_no("We will now be determining the number of rounds and creating our letter boards.\nAnswer yes to automatically generate the number of rounds; answer no to manually generate the number of rounds."):
 		lineout()
+		print("**Automatic Round Generation Selected**")
+		lineout()
+		SENTINEL = False
+		while not SENTINEL:
+			rounds = random.randint(3,30)
+			print("Number of rounds to be played:",rounds,end=".\n")
+			if yes_no("Shall we proceed?"):
+				SENTINEL = True
+	else:
+		lineout()
+		print("**Manual Round Generation Selected**")
+		lineout()
+		SENTINEL = False
+		while not SENTINEL:
+			print("Number of rounds (one to twenty): ", end="")
+			rounds = inputWordInteger(1,20)
+			if yes_no("Shall we proceed?"):
+				SENTINEL = True
+	lineout()
+	if yes_no("Answer yes to automatically generate the letter board; answer no to manually generate the letter board"):
 		if multiPlayer:
-			print("**Generating the Board for the Players**\nFirst Note: your board will be displayed at every turn.\nSecond Note: recall that first letter of the board is required and the others are optional.")
+			print("**Generating the Boards**")
 			lineout()
 			for row in multiPlayer:
-				alphabetDealings = randomize(alphabet)
-				for letter in alphabetDealings[:(lenofBoard - 1)]:
-					row[1] += letter
-				print("Dear",row[0]) 
-				print("You have these board of letters:",row[1])
-				lineout()
+				randomize(alphabet)
+				for i in range(lenofBoard):
+					row[1] += alphabet[i]
+				print("Dear",row[0], end=", ") 
+				print("you have this letter board:",row[1], end="")
+				input()
 		else:
-			print("**Generating the Board**\nFirst Note: your board will be displayed at every turn.\nSecond Note: recall that first letter of the board is required and the others are optional.")
+			print("**Generating the Board**")
 			lineout()
-			alphabetDealings = randomize(alphabet)
-			for letter in alphabetDealings[:(lenofBoard - 1)]:
-				singlePlayer[1] += letter
+			randomize(alphabet)
+			for i in range(lenofBoard):
+				singlePlayer[1] += alphabet[i]
 			print("Dear",singlePlayer[0], end=", ")
-			print("This is your board:",singlePlayer[1])
+			print("this is your letter board:",singlePlayer[1])
 			lineout()
 	else:
-		print("**Manual Generation Selected**")
-		lineout()
-		print("Number of rounds: ", end="")
-		rounds = inputInteger("I believe we should be getting a positive number; please endeavour to input a number of rounds that is actually a number of rounds: ")
-		if not yes_no("Do you confirm?"):
-			print("You may now restart the program and load the round number you want or switch to auto [3-30] if you are too indecisive.")
-			return None
 		lineout()
 		if multiPlayer:
-			print("**Receiving Boards from Input**\nFirst Note: your board will be displayed at every turn.\nSecond Note: recall that first letter of the board is required and the others are optional.")
+			print("**Receiving Boards from Input**")
 			lineout()
 			for row in multiPlayer:
 				print("Now let us get the board of", row[0], end=": ")
-				row[1] += inputBoard(lenofBoard, row[0])
+				row[1] = inputBoard(lenofBoard, row[0])
 				lineout()
 		else:
-			print("**Receiving Board from Input**\nFirst Note: your board will be displayed at every turn.\nSecond Note: recall that first letter of the board is required and the others are optional.")
+			print("**Receiving Board from Input**")
 			lineout()
 			print("Now, generate your board: ", end="")
-			singlePlayer[1] += inputBoard(lenofBoard, singlePlayer[0])
+			singlePlayer[1] = inputBoard(lenofBoard, singlePlayer[0])
 			lineout()
 	print("Now, let us begin!")
 	lineout()
@@ -338,9 +346,9 @@ def main(dictionary):
 			print("You lose...\nWhat?...You thought you were going to get a pity fest?...this program is too primitive for that...do that yourself.")
 	else:
 		print("In this game...we have: ", end="")
-		for player in singlePlayer[:-2]:
+		for player in multiPlayer[:-2]:
 			print(player[0], end=", ")
-		print("and", singlePlayer[-1][0], "\nWhich one of you shall come out on top and which shall be the bottom feeder?\nAll of you can say what you want; but the game never lies.")
+		print("and", multiPlayer[-1][0], "\nWhich one of you shall come out on top and which shall be the bottom feeder?")
 		for cycle in range(rounds-1):
 			lineout()
 			print("ROUND", str(cycle), end="...FIGHT!")
@@ -358,18 +366,14 @@ def main(dictionary):
 			lineout()
 		print("**GAME COMPLETE: COMPILING RESULTS**")
 		lineout()
-		leaderboard = []
-		ranking = {}
-		for fighter in multiPlayer:
-			leaderboard.append(fighter[2])
-			ranking[fighter[2]] = fighter[0]
-		leaderboard.sort()
-		print("The *SUPERABYSS* of last place goes to",ranking[leaderboard[0]],"with a score of", leaderboard[0])
-		for index in range(1, len(leaderboard)-1):
-			position = len(leaderboard) - index
-			print(lexiconRank[position], "place goes to", ranking[leaderboard[index]], "with a score of", leaderboard[index])
+		columnSorting(3, multiPlayer,False)
+		print("The *SUPERABYSS* of last place goes to", multiPlayer[0][0],"with a score of", multiPlayer[0][2])
 		lineout()
-		print("AND...the *SUPERSTAR* of 1st place goes to", ranking[leaderboard[-1]],"with a score of", leaderboard[-1],"\nCongratulations!")
+		for index in range(1, len(multiPlayer)-1):
+			position = len(multiPlayer) - index
+			print(lexiconRank[position], "place goes to", multiPlayer[index][0], "with a score of", multiPlayer[index][2])
+		lineout()
+		print("AND...the *SUPERSTAR* of 1st place goes to", multiPlayer[-1][0],"with a score of", multiPlayer[-1][0],"\nCongratulations!")
 		lineout()
 		print("Rematch?\tComeback?\tRevenge\tMake a point?\nOn what basis is this program going to be restarted friends?")
 while True:
