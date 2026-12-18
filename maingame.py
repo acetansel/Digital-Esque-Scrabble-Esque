@@ -156,8 +156,7 @@ def main(dictionary):
 	singlePlayer = []
 	multiPlayer = []
 	lexiconRank = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
-	wordNumber = ["two","three","four","five","six","seven","eight","nine","ten", "eleven", "twelve"]
-	wordNumber.append(range(2,13))
+	wordNumber = ["one","two","three","four","five","six","seven","eight","nine","ten", "eleven", "twelve"]
 	base = 0
 	rounds = 0
 	lineout()
@@ -175,10 +174,10 @@ def main(dictionary):
 		lineout()
 		print("How many players do we have (min of 2, max of 12): ", end="")
 		error = "An integer from 2 to 12 is what was asked for: "
-		numofPlayers = inputString(wordNumber, error)
-		for i in range(len(wordNumber[:8])):
+		numofPlayers = inputString(wordNumber[1:].append(range(2,13)), error)
+		for i in range(len(wordNumber[1:])):
 			if numofPlayers.lower().strip() == wordNumber[i]:
-				numofPlayers = i + 2
+				numofPlayers = i + 1
 		lineout()
 		print("**Collecting Names**")
 		for i in range(numofPlayers):
@@ -205,18 +204,19 @@ def main(dictionary):
 	if tutorial:
 		input("We are going to choose the difficulty setting of the game and shall first explain what each difficulty entails.")
 		lineout()
-		input("There are six difficulties which each control the length of the letter board, the score value of a word and the minimum length required of each word.")
+		input("There are six difficulties which each control the length of the letter board (explained later), the score value of a word and the minimum length required of each word.")
 		lineout()
 		input("The first and fourth difficulties give a board of length 14.\nThe second and fifth difficulties give a board of length 16.\nThe third and sixth difficulties give a board of length 18.")
 		lineout()
-		input("Each letter in a word has a value according to its position from the upper median of the minimum length (the ones behind this have no value except the requirement); the value of a word is the sum of the letters.\nThe nth difficulty values each letter by an arithmetic progression starting from n and increasing by n.\nThe n-value also controls the penalties for each word.")
+		input("Each letter in a word has a value according to its position from the upper median of the minimum length (the ones behind this have no value except the requirement); the value of a word is the sum of the letters.\nThe nth difficulty, n-value, controls the letter values each letter through a simple progression from n by n.\nThe n-value also controls the penalties for each word.")
 		lineout()
 		if multiPlayer:
 			input("There will be a fixed number of rounds in the game so whoever comes out on top at the end of the game cycle is crowned while the rest receive lesser crowns and the bottom gets shamed.")
 		if singlePlayer:
-			input("Success and failure is determined by an individual bar set by the difficulty which is equivalent to generating more-than-half-board-length words every round")
-		
-	if yes_no("Second question: are we choosing the first difficulty? "):
+			input("Success and failure is determined by the reaching or not of an independent bar controlled by the n-value")
+	print("From one to six, which difficulty are we playing?", end=" ")
+
+	if yes_no("First difficulty? "):
 		base = 3
 		lenofBoard = 14
 		print(lineout(), "\n**Set to 1st Difficulty**")
