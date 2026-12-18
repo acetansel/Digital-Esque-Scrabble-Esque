@@ -174,10 +174,17 @@ def main(dictionary):
 		lineout()
 		print("How many players do we have (min of 2, max of 12): ", end="")
 		error = "An integer from 2 to 12 is what was asked for: "
-		numofPlayers = inputString(wordNumber[1:].append(range(2,13)), error)
-		for i in range(len(wordNumber[1:])):
-			if numofPlayers.lower().strip() == wordNumber[i]:
-				numofPlayers = i + 1
+		playerNums = wordNumber[1:]
+		for i in range(2,13):
+			playerNums.append(str(i))
+		numofPlayers = inputString(playerNums, error)
+		for i in range(len(playerNums)):
+			if i > 11:
+				if numofPlayers.lower().strip() == playerNums[i]:
+					numofPlayers = i + 2
+			else:
+				if numofPlayers.lower().strip() == playerNums[i]:
+					numofPlayers = int(numofPlayers)
 		lineout()
 		print("**Collecting Names**")
 		for i in range(numofPlayers):
@@ -215,7 +222,6 @@ def main(dictionary):
 		if singlePlayer:
 			input("Success and failure is determined by the reaching or not of an independent bar controlled by the n-value")
 	print("From one to six, which difficulty are we playing?", end=" ")
-
 	if yes_no("First difficulty? "):
 		base = 3
 		lenofBoard = 14
