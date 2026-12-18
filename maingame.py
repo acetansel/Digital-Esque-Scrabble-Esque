@@ -2,7 +2,6 @@ def toContinue():
 	input("Return to continue...")
 def lineout():
 	print("-" * 50)
-	return "-" * 50
 def toLoop():
 	input("This program will now restart on the next key")
 def isFloat(value):
@@ -156,45 +155,67 @@ def main(dictionary):
 	history = []
 	singlePlayer = []
 	multiPlayer = []
-	lexiconRank = ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
+	lexiconRank = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
+	wordNumber = ["two","three","four","five","six","seven","eight","nine","ten", "eleven", "twelve"]
+	wordNumber.append(range(2,13))
 	base = 0
 	rounds = 0
 	lineout()
-	print("Welcome to the game!\n\nAny word that begins with Y counts as Yes; any word that begins with N counts as no; no word countes as Yes; any other word counts as No.")
+	if yes_no("In need of instructions? (yes/no): "):
+		tutorial = True
+	else:
+		tutorial = False
+	if tutorial:
+		input("Welcome to Digital-Esque-Scrabble-Esque by Otochi!\nYour first instruction is this: in the absence of any prompt, proceed by pressing return.")
+		input("In the present of a prompt, answer 'yes' with any word which begins with 'Y'\nanswer 'no' with any word which begins with N\nanswer 'no' with any word that begins with N counts as no\nputting in no word assumes 'yes'\nputting in any other word assumes 'no'")
 	lineout()
-	if not yes_no("First question: have you read the readme? "):
-		print("Seriously...all of the instructions of the game are there and only very littely eluded; you will do yourself a service in becoming familiar with the readme of Digital-Esque-Scrabble-Esque.")
-		return None
-	lineout()
-	if yes_no("Real first question: is this going to be a multiplayer game? "):
+	if yes_no("Is this going to be a multiplayer game? "):
 		lineout()
 		print("**Multiplayer Mode Set**")
-		print("How many players do we have: ", end="")
-		error = "This is why we read the readme and understand it folks; an integer from two to eight please: "
-		numofPlayers = inputInteger(error)
-		while numofPlayers < 2 or numofPlayers > 8:
-			print(error)
-			numofPlayers = inputInteger(error)
+		lineout()
+		print("How many players do we have (min of 2, max of 12): ", end="")
+		error = "An integer from 2 to 12 is what was asked for: "
+		numofPlayers = inputString(wordNumber, error)
+		for i in range(len(wordNumber[:8])):
+			if numofPlayers.lower().strip() == wordNumber[i]:
+				numofPlayers = i + 2
 		lineout()
 		print("**Collecting Names**")
 		for i in range(numofPlayers):
-			print("And the name of the",lexiconRank[i+1],"player is: ",end="")
+			print("And the name of the",lexiconRank[i],"player is: ",end="")
 			name = input()
 			board = ""
 			score = 0
-			multiPlayer.extend([name,board,score])
+			multiPlayer.append([name,board,score])
 		lineout()
 		print("**Names Stored**")
 		lineout()
 	else:
 		lineout()
+		print("**Singleplayer Mode Set**")
+		lineout()
 		print("**Receiving Name**")
+		lineout()
 		singlePlayer.append(input("What is your name, lone player? "))
 		singlePlayer.append("")
 		singlePlayer.append(0)
 		lineout()
 		print("**Name Stored**")
 		lineout()
+	if tutorial:
+		input("We are going to choose the difficulty setting of the game and shall first explain what each difficulty entails.")
+		lineout()
+		input("There are six difficulties which each control the length of the letter board, the score value of a word and the minimum length required of each word.")
+		lineout()
+		input("The first and fourth difficulties give a board of length 14.\nThe second and fifth difficulties give a board of length 16.\nThe third and sixth difficulties give a board of length 18.")
+		lineout()
+		input("Each letter in a word has a value according to its position from the upper median of the minimum length (the ones behind this have no value except the requirement); the value of a word is the sum of the letters.\nThe nth difficulty values each letter by an arithmetic progression starting from n and increasing by n.\nThe n-value also controls the penalties for each word.")
+		lineout()
+		if multiPlayer:
+			input("There will be a fixed number of rounds in the game so whoever comes out on top at the end of the game cycle is crowned while the rest receive lesser crowns and the bottom gets shamed.")
+		if singlePlayer:
+			input("Success and failure is determined by an individual bar set by the difficulty which is equivalent to generating more-than-half-board-length words every round")
+		
 	if yes_no("Second question: are we choosing the first difficulty? "):
 		base = 3
 		lenofBoard = 14
